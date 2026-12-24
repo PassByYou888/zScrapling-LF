@@ -1,0 +1,167 @@
+object frmScraplingStudio: TfrmScraplingStudio
+  Left = 0
+  Top = 0
+  Caption = 'zScrapling-LF Studio - Scrapling 爬虫工作台（LingoFuse）'
+  ClientHeight = 680
+  ClientWidth = 980
+  Color = 16448250
+  Font.Height = -19
+  Font.Name = 'Microsoft YaHei UI'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '3.0'
+  object pnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 980
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 16053492
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 520
+      Height = 36
+      Caption = 'zScrapling-LF Studio'
+      Font.Height = -30
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblSub: TLabel
+      Left = 24
+      Top = 54
+      Width = 700
+      Height = 22
+      Caption = '网页抓取工作台：Scrapling 0.5.4 后端 + LingoFuse IPC（App "Scrapling"，ipc:scrapling）'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Color = 7368816
+      ParentColor = False
+      ParentFont = False
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Top = 88
+    Width = 980
+    Height = 592
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 16448250
+    TabOrder = 1
+    object lblUrl: TLabel
+      Left = 24
+      Top = 18
+      Width = 80
+      Height = 22
+      Caption = '目标网址'
+      ParentColor = False
+    end
+    object edtUrl: TEdit
+      Left = 24
+      Top = 46
+      Width = 620
+      Height = 34
+      TabOrder = 0
+      Text = 'https://quotes.toscrape.com/'
+    end
+    object lblMode: TLabel
+      Left = 668
+      Top = 18
+      Width = 80
+      Height = 22
+      Caption = '抓取模式'
+      ParentColor = False
+    end
+    object cboMode: TComboBox
+      Left = 668
+      Top = 46
+      Width = 288
+      Height = 34
+      ItemHeight = 0
+      Items.Strings = (
+        '单页抓取（fetch）'
+        '规则提取（extract）'
+        '链接发现（links）'
+        '零拷贝 Blob 验证（blob）')
+      ItemIndex = 0
+      Style = csDropDownList
+      TabOrder = 1
+    end
+    object lblPages: TLabel
+      Left = 24
+      Top = 96
+      Width = 80
+      Height = 22
+      Caption = '最大页数'
+      ParentColor = False
+    end
+    object edtPages: TEdit
+      Left = 112
+      Top = 92
+      Width = 80
+      Height = 34
+      TabOrder = 2
+      Text = '2'
+    end
+    object lblHint: TLabel
+      Left = 208
+      Top = 100
+      Width = 420
+      Height = 22
+      Caption = '提取/链接模式按此上限翻页；抓取结果会写入日志与 JSON'
+      Font.Height = -16
+      Font.Color = 7368816
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnRun: TButton
+      Left = 668
+      Top = 88
+      Width = 288
+      Height = 44
+      Caption = '开始爬取'
+      Default = True
+      OnClick = btnRunClick
+      TabOrder = 3
+    end
+    object lblStatus: TLabel
+      Left = 24
+      Top = 148
+      Width = 932
+      Height = 24
+      Caption = '就绪：等待开始'
+      Font.Height = -18
+      Font.Style = [fsBold]
+      Font.Color = 1973790
+      ParentColor = False
+      ParentFont = False
+    end
+    object memLog: TMemo
+      Left = 24
+      Top = 184
+      Width = 932
+      Height = 388
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 4
+      WordWrap = False
+    end
+  end
+  object tmrAuto: TTimer
+    Enabled = False
+    Interval = 400
+    OnTimer = tmrAutoTimer
+    Left = 912
+    Top = 16
+  end
+end
