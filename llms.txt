@@ -1,0 +1,39 @@
+# zScrapling-LF
+
+> Local web scraping service for Pascal: Scrapling 0.5.4 worker behind a LingoFuse IPC service (App `Scrapling`, endpoint `ipc:scrapling`), with a 7-unit Pascal client and two real demos (CLI 1508, LCL Studio 1509).
+
+## What it does
+
+- `scrapling.fetch`: fetch one URL, return status/HTML or a spool blob reference.
+- `scrapling.extract`: scrape one or more URLs with CSS/XPath rules, optional pagination follow, return items or a spool blob reference.
+- `scrapling.links`: discover links on a page with optional follow rules.
+- `scrapling.info`, `scrapling.health`, `scrapling.ping`, `scrapling.bye`, `scrapling.shutdown`.
+- Zero-copy path: `save_blob=true` writes large payloads to `spool/` and returns `{blob:{path,size,sha256}}`; the Pascal client maps the file with `MapViewOfFile`.
+
+## Key files
+
+- `scrapling_lf_service.py`: service entry (LingoFuse App `Scrapling`).
+- `src/scraplinglf/engine.py`, `worker.py`, `rules.py`, `proto.py`, `config.py`, `lfbridge.py`.
+- `clients/pascal/Scrapling.*.pas`: Pascal client library.
+- `demos/pascal/`: CLI 1508, Studio 1509, screenshot.
+- `docs/API.md`: JSON envelope and API reference.
+- `docs/PASCAL_CLIENT.md`: Pascal units, methods and zero-copy blob usage.
+- `docs/BUILD_AND_RUN.md`: environment, build and run steps.
+- `docs/ECOSYSTEM.md`: open-source crawler ecosystem context and next backends.
+
+## Requirements
+
+- Windows x64, Python 3.11–3.14 with `scrapling[fetchers]==0.5.4` (`requirements/worker-scrapling.txt`).
+- LingoFuse runtime DLLs in `deploy/` (not in Git); `lingofuse` Python package installed locally.
+- FPC 3.2.2 / Lazarus for the Pascal client and demos.
+
+## Verified (2026-12-25)
+
+- Scrapling smoke: 10 pages, 100 items from quotes.toscrape.com.
+- LingoFuse smoke: 10/10 PASS.
+- Pascal CLI: fetch/extract/links/blob all DEMO_OK; blob mapped 11064 bytes.
+- Pascal Studio `--auto --mode=extract --pages=2`: items=2 pages=2 DEMO_OK, screenshot 996x719.
+
+## License
+
+Apache-2.0 for original code; Scrapling BSD-3-Clause; LingoFuse bindings MIT. See `LICENSE`, `THIRD_PARTY_NOTICES.md`, `LICENSES/`.
