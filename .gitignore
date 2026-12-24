@@ -1,0 +1,21 @@
+# local / runtime
+logs/
+spool/
+Temp/
+Binary/
+*.log
+__pycache__/
+*.pyc
+*.pyo
+config/service.local.json
+.env
+.venv/
+venv/
+# local build outputs
+*.exe
+*.dcu
+*.o
+*.ppu
+*.or
+*.compiled
+deploy/
