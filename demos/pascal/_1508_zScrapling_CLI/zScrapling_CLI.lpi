@@ -26,7 +26,7 @@
       <Filename Value="..\Binary\_1508_zScrapling_CLI_run"/>
     </Target>
     <SearchPaths>
-      <OtherUnitFiles Value="..\Common;..\Temp\zcore"/>
+      <OtherUnitFiles Value="..\Common;..\zcore"/>
       <UnitOutputDirectory Value="..\Temp\dcu\_1508_zScrapling_CLI"/>
     </SearchPaths>
     <Linking>
