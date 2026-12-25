@@ -21,6 +21,8 @@ function CmdValue(const AName, ADefault: string): string;
 function CmdInt(const AName: string; const ADefault: Integer): Integer;
 function HasCmd(const AName: string): Boolean;
 function BoolWord(const V: Boolean): string;
+function JsonQuote(const S: string): string;
+procedure CapWriteText(const Path, Content: string);
 function CapCaptureForm(AForm: TForm; const AFileName: string; out ADetail: string): Boolean;
 
 implementation
@@ -97,6 +99,27 @@ end;
 function BoolWord(const V: Boolean): string;
 begin
   if V then Result := 'true' else Result := 'false';
+end;
+
+function JsonQuote(const S: string): string;
+begin
+  Result := '"' + StringReplace(StringReplace(StringReplace(S, '\', '\\', [rfReplaceAll]),
+    '"', '\"', [rfReplaceAll]), #13#10, '\n', [rfReplaceAll]) + '"';
+end;
+
+procedure CapWriteText(const Path, Content: string);
+var
+  fs: TFileStream;
+  b: TBytes;
+begin
+  if Path = '' then Exit;
+  fs := TFileStream.Create(Path, fmCreate);
+  try
+    b := TEncoding.UTF8.GetBytes(Content);
+    if Length(b) > 0 then fs.WriteBuffer(b[0], Length(b));
+  finally
+    fs.Free;
+  end;
 end;
 
 function CapCaptureForm(AForm: TForm; const AFileName: string; out ADetail: string): Boolean;

@@ -4,7 +4,7 @@
 
 zScrapling-LF is a standalone repository in the **z** series. A resident Python process (LingoFuse App `Scrapling`, endpoint `ipc:scrapling`) wraps Scrapling 0.5.4 behind a small JSON API: `scrapling.info`, `scrapling.health`, `scrapling.ping`, `scrapling.fetch`, `scrapling.extract`, `scrapling.links`, `scrapling.bye`, `scrapling.shutdown`. Every job runs in its own child process (`python -m scraplinglf.worker`) to isolate network and parsing failures, and the engine caps concurrency, job timeout and spool lifetime.
 
-The Pascal client consists of seven `Scrapling.*.pas` units and ships with two verified demos: CLI 1508 and LCL Studio 1509. The protocol is language-neutral from day one: a JSON envelope plus a blob reference (`{path,name,size,sha256,mime}`) when `save_blob=true`; clients in other languages only need to map the same file, so adding C++, Go, Rust, C# and the rest does not touch the service.
+The Pascal client consists of seven `Scrapling.*.pas` units and ships with 13 verified demos: CLI 1508, LCL Studio 1509, ten real-world LCL apps 1570–1579, and Delphi compatibility demo 1580. The protocol is language-neutral from day one: a JSON envelope plus a blob reference (`{path,name,size,sha256,mime}`) when `save_blob=true`; clients in other languages only need to map the same file, so adding C++, Go, Rust, C# and the rest does not touch the service.
 
 ## Verified in this release
 
@@ -14,6 +14,7 @@ All numbers come from real runs on one Windows x64 machine on 2026-12-25:
 - `python tests\lf_client_smoke.py ipc:scrapling` → `SMOKE PASS passed=10/10` (info, health, ping, fetch, fetch+blob, extract, extract+blob, links, invalid URL, invalid rule).
 - Pascal CLI demo 1508: `fetch`, `extract`, `links`, `blob` all printed `DEMO_OK`; `blob` logged `zero-copy map OK: mapped=True size=11064`.
 - Pascal Studio demo 1509 `--auto --mode=extract --pages=2` → `items=2 pages=2`, `DEMO_OK`, screenshot `True 996x719`, Chinese UI rendered correctly.
+- 2026-12-25 backfill: real-world GUI demos 1570–1579 all `DEMO_OK`, Delphi compat 1580 `DELPHI_COMPAT_OK`; see `demos/pascal/LEDGER.md` and `demos/pascal/screenshots/`.
 - FPC 3.2.2 + Lazarus `lazbuild` built both demo projects with exit code 0.
 - `python -m compileall src scrapling_lf_service.py` passed.
 

@@ -2,7 +2,7 @@
 
 **面向 Pascal 的本地网页抓取服务：输入网址与规则，输出结构化条目、页面链接或整页 HTML；Scrapling 负责抓取，LingoFuse 负责跨语言 IPC，大结果走 spool 文件 + mmap 零拷贝。**
 
-zScrapling-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程（`App Scrapling`，端点 `ipc:scrapling`），把 Scrapling 0.5.4 封装成语义明确的 JSON API：`scrapling.info`、`scrapling.health`、`scrapling.ping`、`scrapling.fetch`、`scrapling.extract`、`scrapling.links`、`scrapling.bye`、`scrapling.shutdown`。每个抓取任务在独立子进程中运行 `python -m scraplinglf.worker`，在独立子进程中运行，隔离网络请求与解析异常；单任务超时与并发数都有上限，不会因一个站点卡死整个服务。Pascal 客户端由 7 个 `Scrapling.*.pas` 单元组成，同时附带命令行 Demo 1508 与 LCL 窗口 Demo 1509。
+zScrapling-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程（`App Scrapling`，端点 `ipc:scrapling`），把 Scrapling 0.5.4 封装成语义明确的 JSON API：`scrapling.info`、`scrapling.health`、`scrapling.ping`、`scrapling.fetch`、`scrapling.extract`、`scrapling.links`、`scrapling.bye`、`scrapling.shutdown`。每个抓取任务在独立子进程中运行 `python -m scraplinglf.worker`，在独立子进程中运行，隔离网络请求与解析异常；单任务超时与并发数都有上限，不会因一个站点卡死整个服务。Pascal 客户端由 7 个 `Scrapling.*.pas` 单元组成，同时附带 13 个已实跑 Demo：命令行 Demo 1508、LCL Studio Demo 1509、10 个实际应用 LCL 窗口 Demo 1570–1579，以及 1 个 Delphi 兼容程序 1580。
 
 协议与零拷贝设计从第一天就与语言无关：服务端返回 JSON envelope，`save_blob=true` 时大 payload（整页 HTML 或 items JSON）写入 spool 文件并返回 `{blob:{path,name,size,sha256,mime}}`，Pascal 侧用 Windows `CreateFileMappingW` + `MapViewOfFile` 直接映射读取。以后接入 C++、Go、Rust、C# 等 30 多种语言时，只需各自实现同一套 JSON envelope 与文件映射，不需要改服务端。
 
@@ -14,6 +14,7 @@ zScrapling-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程�
 - `python tests\lf_client_smoke.py ipc:scrapling` → `SMOKE PASS passed=10/10`，覆盖 info、health、ping、fetch、fetch+save_blob、extract、extract+save_blob、links、非法 URL 报错、非法规则报错。
 - Pascal CLI Demo 1508 四种模式实跑均为 `DEMO_OK`：`fetch`（HTTP 200）、`extract`（items=2，pages=2，每页 10 条）、`links`、`blob`（日志 `zero-copy map OK: mapped=True size=11064`）。
 - Pascal LCL Demo 1509 `--auto --mode=extract --pages=2` → `items=2 pages=2`、`DEMO_OK`，截图 `True 996x719`，中文界面渲染正常。
+- 2026-12-25 补充 1570–1579 十个实际应用 GUI 全部 `DEMO_OK`（教程目录 137 条、图书比价 11 本、活动 24 场、标签排行 31 标签、主题卡片 10 张、链接地图 28 条、Blob 快照 7830 字节、职位 17 条、4 站巡检全通、性能基准 3 组耗时），1580 Delphi 兼容程序 `DELPHI_COMPAT_OK`；截图见 `demos\pascal\screenshots\`，台账见 `demos\pascal\LEDGER.md`。
 - FPC 3.2.2 + Lazarus `lazbuild` 编译 CLI 与 Studio 工程均通过，退出码 0。
 - `python -m compileall src scrapling_lf_service.py` 通过。
 

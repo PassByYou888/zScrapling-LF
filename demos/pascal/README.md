@@ -60,3 +60,28 @@ powershell -File build_q_demo.ps1
 ## 与仓库的关系
 
 源码与说明同步存放在 `<repo>\demos\pascal\`；Pascal 库正式副本在 `<pascal-lib>\clients\pascal\`。本目录 `Common\` 是 `<repo>\clients\pascal\` 的拷贝，`Temp\zcore\` 是 Z 核心单元的编译期本地副本，二者不要手改，改源头后重新复制。
+
+
+## 2026-12-25 补充实际应用 Demo（1570–1580，实跑与截图）
+
+本次全部新增 Demo 均按知识库 UI 刚性红线用 `.lfm` + `.pas` 成对实现（`{$R *.lfm}`、`Application.Scaled := False`、正文 `Font.Height = -16`），全部经 `lazbuild` 编译并通过 `--auto` 实跑，日志末尾 `DEMO_OK`；截图为真实窗口 PNG（归档在 `screenshots\`），业务导出文件写在 Q 盘工作副本的 `Binary\`。
+
+- **1570 `_1570_zScrapling_TutorialOutline`** — 教程目录：梳理 Python 官方教程目录；实跑：目录条目 137 条，页面 1；截图 `screenshots\1570_zScrapling_TutorialOutline.png`。
+- **1571 `_1571_zScrapling_BookPriceCompare`** — 书价比对：采集 books.toscrape.com 图书与价格；实跑：采集 11 本图书，页面 1；截图 `screenshots\1571_zScrapling_BookPriceCompare.png`。
+- **1572 `_1572_zScrapling_EventScout`** — 活动侦察：抓取 Python 官方活动；实跑：收录 24 场活动，页面 1；截图 `screenshots\1572_zScrapling_EventScout.png`。
+- **1573 `_1573_zScrapling_TagRanking`** — 标签排行：统计名言标签热度；实跑：标签出现 47 次，独立标签 31 个，页面 2；截图 `screenshots\1573_zScrapling_TagRanking.png`。
+- **1574 `_1574_zScrapling_ThemeCards`** — 主题名言卡片：抓取 tag/love 名言；实跑：整理 10 张主题卡片；截图 `screenshots\1574_zScrapling_ThemeCards.png`。
+- **1575 `_1575_zScrapling_LinkAtlas`** — 链接地图：分类整理链接；实跑：链接 28 条（tag=28）；截图 `screenshots\1575_zScrapling_LinkAtlas.png`。
+- **1576 `_1576_zScrapling_BlobSnapshot`** — 零拷贝快照：保存网页 Blob 并回读；实跑：归档 7830 字节，mmap=True，已写 blob_vault.html；截图 `screenshots\1576_zScrapling_BlobSnapshot.png`。
+- **1577 `_1577_zScrapling_JobsDigest`** — 招聘摘要：抓取 Python 官方招聘页；实跑：采集 17 个职位，页面 1；截图 `screenshots\1577_zScrapling_JobsDigest.png`。
+- **1578 `_1578_zScrapling_BatchSitePulse`** — 批量站点巡检：4 个真实站点 HTTP 检测；实跑：巡检 4 站，HTTP 有响应 4 站；截图 `screenshots\1578_zScrapling_BatchSitePulse.png`。
+- **1579 `_1579_zScrapling_CrawlBench`** — 抓取基准：fetch 与 1/3 页 extract 耗时；实跑：fetch=3125ms；extract 1页=3125ms / 3页=4719ms；截图 `screenshots\1579_zScrapling_CrawlBench.png`。
+- **1580 Delphi 兼容** — zScrapling_Compat.exe（Delphi 37 Win64 控制台）；实跑：DELPHI_COMPAT_OK，BLOB mapped=True size=11064。
+
+常用运行方式（示例）：
+
+```powershell
+.\Binary\_1570_zScrapling_TutorialOutline.exe --auto --base=<demo-dir> --json=result.json --log=run.log --shot=screen.png
+```
+
+每个新增 GUI Demo 都接受 `--auto --base=<demo-dir> --json=<result.json> --log=<run.log> --shot=<screen.png>`，并支持 `--url=` / `--input1=` / `--extra=` / `--input2=` 覆盖默认输入；默认值均指向可访问的真实公开站点，可直接点击窗口按钮复跑。
