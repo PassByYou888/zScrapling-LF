@@ -1,5 +1,9 @@
 # zScrapling-LF
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net](https://zpascal.net) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zScrapling-LF/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 **A local web-scraping service for Pascal: give it URLs and rules, get structured items, page links or raw HTML. Scrapling does the scraping, LingoFuse carries the cross-language IPC, and large results travel through spool files mapped with `MapViewOfFile`.**
 
 zScrapling-LF is a standalone repository in the **z** series. A resident Python process (LingoFuse App `Scrapling`, endpoint `ipc:scrapling`) wraps Scrapling 0.5.4 behind a small JSON API: `scrapling.info`, `scrapling.health`, `scrapling.ping`, `scrapling.fetch`, `scrapling.extract`, `scrapling.links`, `scrapling.bye`, `scrapling.shutdown`. Every job runs in its own child process (`python -m scraplinglf.worker`) to isolate network and parsing failures, and the engine caps concurrency, job timeout and spool lifetime.
