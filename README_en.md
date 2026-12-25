@@ -68,7 +68,7 @@ Error codes: `BAD_REQUEST`, `INVALID_URL`, `INVALID_RULE`, `BACKEND_UNAVAILABLE`
 
 - `scrapling_lf_service.py` — LingoFuse service entry.
 - `src\scraplinglf\` — `config.py`, `proto.py`, `rules.py`, `worker.py`, `engine.py`, `lfbridge.py`.
-- `clients\pascal\` — `Scrapling.*.pas` plus `lf\lingofuse_import.pas` and `lingofuse_helper.pas` (mirrored to `E 盘 zScrapling-LF\clients\pascal\`).
+- `clients\pascal\` — `Scrapling.*.pas` plus `lf\lingofuse_import.pas` and `lingofuse_helper.pas` (mirrored to `zScrapling-LF\clients\pascal\`).
 - `demos\pascal\` — CLI 1508, Studio 1509, shared demo kit, README/LEDGER, screenshot.
 - `tests\lf_client_smoke.py` — 10-check service smoke test.
 - `docs\` — `API.md`, `PASCAL_CLIENT.md`, `BUILD_AND_RUN.md`, `ECOSYSTEM.md`.
