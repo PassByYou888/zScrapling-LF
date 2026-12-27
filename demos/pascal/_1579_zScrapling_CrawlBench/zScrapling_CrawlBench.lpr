@@ -8,10 +8,12 @@ program zScrapling_CrawlBench;
 
 uses
   Interfaces, Forms, zScraplingCrawlBench.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1579_zScrapling_CrawlBench';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingCrawlBench, frmzScraplingCrawlBench);
   Application.Run;

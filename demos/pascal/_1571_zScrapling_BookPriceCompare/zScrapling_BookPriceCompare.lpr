@@ -8,10 +8,12 @@ program zScrapling_BookPriceCompare;
 
 uses
   Interfaces, Forms, zScraplingBookPriceCompare.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1571_zScrapling_BookPriceCompare';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingBookPriceCompare, frmzScraplingBookPriceCompare);
   Application.Run;

@@ -8,10 +8,12 @@ program zScrapling_JobsDigest;
 
 uses
   Interfaces, Forms, zScraplingJobsDigest.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1577_zScrapling_JobsDigest';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingJobsDigest, frmzScraplingJobsDigest);
   Application.Run;

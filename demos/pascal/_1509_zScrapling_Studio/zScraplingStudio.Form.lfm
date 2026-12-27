@@ -6,6 +6,7 @@ object frmScraplingStudio: TfrmScraplingStudio
   ClientWidth = 980
   Color = 16448250
   Font.Height = -19
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -27,6 +28,7 @@ object frmScraplingStudio: TfrmScraplingStudio
       Height = 36
       Caption = 'zScrapling-LF Studio'
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -39,6 +41,7 @@ object frmScraplingStudio: TfrmScraplingStudio
       Height = 22
       Caption = '网页抓取工作台：Scrapling 0.5.4 后端 + LingoFuse IPC（App "Scrapling"，ipc:scrapling）'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Color = 7368816
       ParentColor = False
@@ -116,6 +119,7 @@ object frmScraplingStudio: TfrmScraplingStudio
       Height = 22
       Caption = '提取/链接模式按此上限翻页；抓取结果会写入日志与 JSON'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -137,6 +141,7 @@ object frmScraplingStudio: TfrmScraplingStudio
       Height = 24
       Caption = '就绪：等待开始'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       Font.Color = 1973790
       ParentColor = False
@@ -149,6 +154,7 @@ object frmScraplingStudio: TfrmScraplingStudio
       Height = 388
       Anchors = [akLeft, akTop, akRight, akBottom]
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True

@@ -9,10 +9,12 @@ program zScrapling_Studio;
 
 uses
   Interfaces, Forms, zScraplingStudio.Form;
+{$R *.res}
 
 begin
   Application.Scaled := True;
   Application.Title := 'zScrapling-LF Studio';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmScraplingStudio, frmScraplingStudio);
   Application.Run;

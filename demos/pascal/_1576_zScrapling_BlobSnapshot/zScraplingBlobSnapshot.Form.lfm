@@ -6,6 +6,7 @@ object frmzScraplingBlobSnapshot: TfrmzScraplingBlobSnapshot
   ClientWidth = 1000
   Color = 16448250
   Font.Height = -19
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -27,6 +28,7 @@ object frmzScraplingBlobSnapshot: TfrmzScraplingBlobSnapshot
       Height = 36
       Caption = '零拷贝页面快照'
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -39,6 +41,7 @@ object frmzScraplingBlobSnapshot: TfrmzScraplingBlobSnapshot
       Height = 22
       Caption = 'zScrapling-LF 实际应用 Demo 1576：抓取 Gutenberg 关于页写入 spool，mmap 零拷贝校验并归档'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -102,6 +105,7 @@ object frmzScraplingBlobSnapshot: TfrmzScraplingBlobSnapshot
       Height = 22
       Caption = '用途：fetch(save_blob=true) → mmap 校验 SHA-256 → 写出 blob_vault.html。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -113,6 +117,7 @@ object frmzScraplingBlobSnapshot: TfrmzScraplingBlobSnapshot
       Height = 26
       Caption = '就绪：等待执行'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       Font.Color = 1973790
       ParentColor = False
@@ -125,6 +130,7 @@ object frmzScraplingBlobSnapshot: TfrmzScraplingBlobSnapshot
       Height = 372
       Anchors = [akLeft, akTop, akRight, akBottom]
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True

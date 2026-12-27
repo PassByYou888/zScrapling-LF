@@ -8,10 +8,12 @@ program zScrapling_TagRanking;
 
 uses
   Interfaces, Forms, zScraplingTagRanking.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1573_zScrapling_TagRanking';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingTagRanking, frmzScraplingTagRanking);
   Application.Run;

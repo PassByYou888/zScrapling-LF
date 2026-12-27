@@ -8,10 +8,12 @@ program zScrapling_TutorialOutline;
 
 uses
   Interfaces, Forms, zScraplingTutorialOutline.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1570_zScrapling_TutorialOutline';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingTutorialOutline, frmzScraplingTutorialOutline);
   Application.Run;

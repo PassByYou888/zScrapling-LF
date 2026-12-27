@@ -8,10 +8,12 @@ program zScrapling_LinkAtlas;
 
 uses
   Interfaces, Forms, zScraplingLinkAtlas.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1575_zScrapling_LinkAtlas';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingLinkAtlas, frmzScraplingLinkAtlas);
   Application.Run;

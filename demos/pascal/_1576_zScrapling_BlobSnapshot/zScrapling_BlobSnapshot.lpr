@@ -8,10 +8,12 @@ program zScrapling_BlobSnapshot;
 
 uses
   Interfaces, Forms, zScraplingBlobSnapshot.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1576_zScrapling_BlobSnapshot';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingBlobSnapshot, frmzScraplingBlobSnapshot);
   Application.Run;

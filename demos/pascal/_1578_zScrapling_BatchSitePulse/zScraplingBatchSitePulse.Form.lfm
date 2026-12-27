@@ -6,6 +6,7 @@ object frmzScraplingBatchSitePulse: TfrmzScraplingBatchSitePulse
   ClientWidth = 1000
   Color = 16448250
   Font.Height = -19
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -27,6 +28,7 @@ object frmzScraplingBatchSitePulse: TfrmzScraplingBatchSitePulse
       Height = 36
       Caption = '多站点信号巡检'
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -39,6 +41,7 @@ object frmzScraplingBatchSitePulse: TfrmzScraplingBatchSitePulse
       Height = 22
       Caption = 'zScrapling-LF 实际应用 Demo 1578：一次巡检四个公共站点入口，核对状态、标题与 H1'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -102,6 +105,7 @@ object frmzScraplingBatchSitePulse: TfrmzScraplingBatchSitePulse
       Height = 22
       Caption = '用途：批量抓取入口并输出状态 / 标题 / H1 摘要，导出 batch_pulse.csv。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -113,6 +117,7 @@ object frmzScraplingBatchSitePulse: TfrmzScraplingBatchSitePulse
       Height = 26
       Caption = '就绪：等待执行'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       Font.Color = 1973790
       ParentColor = False
@@ -125,6 +130,7 @@ object frmzScraplingBatchSitePulse: TfrmzScraplingBatchSitePulse
       Height = 372
       Anchors = [akLeft, akTop, akRight, akBottom]
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True

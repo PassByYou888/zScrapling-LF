@@ -8,10 +8,12 @@ program zScrapling_ThemeCards;
 
 uses
   Interfaces, Forms, zScraplingThemeCards.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1574_zScrapling_ThemeCards';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingThemeCards, frmzScraplingThemeCards);
   Application.Run;

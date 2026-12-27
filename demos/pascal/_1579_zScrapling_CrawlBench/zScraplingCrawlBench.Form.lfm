@@ -6,6 +6,7 @@ object frmzScraplingCrawlBench: TfrmzScraplingCrawlBench
   ClientWidth = 1000
   Color = 16448250
   Font.Height = -19
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -27,6 +28,7 @@ object frmzScraplingCrawlBench: TfrmzScraplingCrawlBench
       Height = 36
       Caption = '多页抓取基准'
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -39,6 +41,7 @@ object frmzScraplingCrawlBench: TfrmzScraplingCrawlBench
       Height = 22
       Caption = 'zScrapling-LF 实际应用 Demo 1579：对比单页 fetch 与 1..3 页 extract 的耗时并导出 CSV'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -102,6 +105,7 @@ object frmzScraplingCrawlBench: TfrmzScraplingCrawlBench
       Height = 22
       Caption = '用途：测量翻页抓取的真实耗时，导出 speed_ladder.csv。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -113,6 +117,7 @@ object frmzScraplingCrawlBench: TfrmzScraplingCrawlBench
       Height = 26
       Caption = '就绪：等待执行'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       Font.Color = 1973790
       ParentColor = False
@@ -125,6 +130,7 @@ object frmzScraplingCrawlBench: TfrmzScraplingCrawlBench
       Height = 372
       Anchors = [akLeft, akTop, akRight, akBottom]
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True

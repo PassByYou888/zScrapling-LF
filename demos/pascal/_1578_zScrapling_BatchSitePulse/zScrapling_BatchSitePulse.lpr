@@ -8,10 +8,12 @@ program zScrapling_BatchSitePulse;
 
 uses
   Interfaces, Forms, zScraplingBatchSitePulse.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1578_zScrapling_BatchSitePulse';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingBatchSitePulse, frmzScraplingBatchSitePulse);
   Application.Run;

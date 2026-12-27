@@ -6,6 +6,7 @@ object frmzScraplingTutorialOutline: TfrmzScraplingTutorialOutline
   ClientWidth = 1000
   Color = 16448250
   Font.Height = -19
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
@@ -27,6 +28,7 @@ object frmzScraplingTutorialOutline: TfrmzScraplingTutorialOutline
       Height = 36
       Caption = 'Python 教程大纲'
       Font.Height = -30
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentColor = False
@@ -39,6 +41,7 @@ object frmzScraplingTutorialOutline: TfrmzScraplingTutorialOutline
       Height = 22
       Caption = 'zScrapling-LF 实际应用 Demo 1570：抽取 Python 教程 toctree 链接并导出大纲 CSV'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -102,6 +105,7 @@ object frmzScraplingTutorialOutline: TfrmzScraplingTutorialOutline
       Height = 22
       Caption = '用途：抽取教程目录链接与页面标题，导出 docs_outline.csv。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Color = 7368816
       ParentColor = False
       ParentFont = False
@@ -113,6 +117,7 @@ object frmzScraplingTutorialOutline: TfrmzScraplingTutorialOutline
       Height = 26
       Caption = '就绪：等待执行'
       Font.Height = -18
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       Font.Color = 1973790
       ParentColor = False
@@ -125,6 +130,7 @@ object frmzScraplingTutorialOutline: TfrmzScraplingTutorialOutline
       Height = 372
       Anchors = [akLeft, akTop, akRight, akBottom]
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True

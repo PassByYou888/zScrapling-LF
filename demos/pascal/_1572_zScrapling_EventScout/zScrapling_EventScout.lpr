@@ -8,10 +8,12 @@ program zScrapling_EventScout;
 
 uses
   Interfaces, Forms, zScraplingEventScout.Form;
+{$R *.res}
 
 begin
-  Application.Scaled := False;
+  Application.Scaled := True;
   Application.Title := '_1572_zScrapling_EventScout';
+  RequireDerivedFormResource := True;
   Application.Initialize;
   Application.CreateForm(TfrmzScraplingEventScout, frmzScraplingEventScout);
   Application.Run;
